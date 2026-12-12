@@ -51,7 +51,7 @@ router.get('/', async (req, res) => {
 
     const { mtdStart, mtdEnd, prevMonthStart, prevMonthEnd } = getDateRanges(selectedDate);
 
-    const [dailyStats, dailyReadings, mtdStats, monthlyStats] = await Promise.all([
+    const [dailyStats, dailyReadings, mtdStats, monthlyStats, trendRes] = await Promise.all([
       getStatsForRange(req.user.id, selectedDate, selectedDate),
       db.query(
         `SELECT id, reading_date, slot, value
@@ -67,6 +67,18 @@ router.get('/', async (req, res) => {
       ),
       getStatsForRange(req.user.id, mtdStart, mtdEnd),
       getStatsForRange(req.user.id, prevMonthStart, prevMonthEnd),
+      db.query(
+        `SELECT
+           reading_date AS date,
+           ROUND(AVG(value), 1)::float AS average,
+           MAX(value) AS highest,
+           MIN(value) AS lowest
+         FROM readings
+         WHERE user_id = $1 AND reading_date BETWEEN $2 AND $3
+         GROUP BY reading_date
+         ORDER BY reading_date ASC`,
+        [req.user.id, mtdStart, mtdEnd]
+      ),
     ]);
 
     res.json({
@@ -84,6 +96,7 @@ router.get('/', async (req, res) => {
         range: { start: prevMonthStart, end: prevMonthEnd },
         ...monthlyStats,
       },
+      trend: trendRes.rows,
     });
   } catch (err) {
     console.error('Reports error:', err);
