@@ -48,9 +48,8 @@ Prerequisites
 1. Clone the Repository
 
 bash
-git clone <your-public-github-repo-url>
+git clone <https://github.com/ARUNKUMAR2906/sweety-glucose-tracker.git>
 cd sweety-glucose-tracker
-Use code with caution.
 
 2. Database Setup (PostgreSQL)
 
@@ -58,7 +57,6 @@ Create a PostgreSQL database named sweety_db and run the schema script:
 bash
 createdb -U postgres sweety_db
 psql -U postgres -d sweety_db -f server/src/db/schema.sql
-Use code with caution.
 (Alternatively, you can run the contents of server/src/db/schema.sql using pgAdmin's Query Tool.)
 
 3. Backend Setup & Seed Data
@@ -67,22 +65,22 @@ bash
 cd server
 npm install
 cp .env.example .env
-Use code with caution.
+
 Update server/.env with your PostgreSQL credentials and JWT secret:
 env
 PORT=5000
 DATABASE_URL=postgresql://postgres:password@localhost:5432/sweety_db
 JWT_SECRET=your_super_secret_jwt_key_here
-Use code with caution.
+
 Seed the database with a demo account and sample readings:
 bash
 npm run seed
-Use code with caution.
+
 • Demo Credentials: demo@sweety.app / demo123
 Start the backend server:
 bash
 npm run dev
-Use code with caution.
+
 The API will run at http://localhost:5000.
 
 4. Frontend Setup
@@ -93,7 +91,7 @@ cd client
 npm install
 cp .env.example .env
 npm run dev
-Use code with caution.
+
 Open http://localhost:5173 in your browser and click Use Demo Account to log in immediately.
 
 🐳 Running with Docker (Optional)
@@ -101,12 +99,12 @@ Open http://localhost:5173 in your browser and click Use Demo Account to log in 
 To start PostgreSQL and the Express API via Docker Compose from the root folder:
 bash
 docker-compose up --build
-Use code with caution.
+
 Once running, seed the containerized database and start the React client:
 bash
 docker exec -it sweety_api npm run seed
 cd client && npm install && npm run dev
-Use code with caution.
+
 
 🧪 Running Tests
 
@@ -114,7 +112,7 @@ The backend includes a Jest + Supertest suite verifying user authentication, dat
 bash
 cd server
 npm test
-Use code with caution.
+
 
 📝 Notes & Assumptions
 
